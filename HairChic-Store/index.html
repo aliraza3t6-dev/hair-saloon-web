@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HairChic - Luxury Hair Accessories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body { font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #fdf2f8, #fce7f3); min-height: 100vh; }
+    .lux { font-family: 'Playfair Display', serif; }
+    .glass { background: rgba(51, 194, 213, 0.85); backdrop-filter: blur(20px); border: 1px solid rgba(236,72,153,0.25); }
+    .btn-pink { 
+      background: linear-gradient(45deg, #07a681, #db2777); 
+      transition: all 0.4s ease;
+    }
+    .btn-pink:hover { 
+      transform: translateY(-6px); 
+      box-shadow: 0 25px 50px rgba(236,72,153,0.4); 
+    }
+    .card { transition: all 0.4s ease; }
+    .card:hover { 
+      transform: translateY(-15px) scale(1.05); 
+      box-shadow: 0 30px 60px rgba(236,72,153,0.3);
+    }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="min-h-screen">
+
+  <!-- WhatsApp Button (Icon Only) -->
+  <a href="https://wa.me/919876543210?text=Hi!%20I'm%20interested%20in%20your%20hair%20accessories%20" 
+     target="_blank" 
+     class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-5 rounded-full shadow-2xl z-50 transition hover:scale-110">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+
+  <!-- Header -->
+  <header class="bg-white/90 backdrop-blur-xl border-b border-pink-100 sticky top-0 z-40 shadow-lg">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <a href="#" class="lux text-5xl md:text-7xl text-pink-600 font-bold">HairChic</a>
+      
+      <div class="flex items-center gap-6">
+        <a href="cart.html" class="relative group">
+          <i class="fas fa-shopping-bag text-3xl text-pink-600 group-hover:text-pink-700 transition"></i>
+          <span id="cart-count" class="absolute -top-3 -right-3 bg-pink-600 text-white text-xs rounded-full h-7 w-7 flex items-center justify-center font-bold">0</span>
+        </a>
+        
+        <div id="auth-section">
+          <a href="login.html" id="login-btn" class="btn-pink px-8 py-3 rounded-full font-bold shadow-xl">Login</a>
+          <a href="account.html" id="account-btn" class="hidden btn-pink px-8 py-3 rounded-full font-bold shadow-xl flex items-center gap-2">
+            <i class="fas fa-user-circle"></i> Account
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="text-center py-32 md:py-48 bg-gradient-to-b from-pink-50/70 to-transparent">
+    <h1 class="lux text-7xl md:text-9xl text-pink-600 mb-6">HairChic</h1>
+    <p class="text-3xl md:text-5xl text-pink-700 font-light mb-12">Luxury Meets Elegance</p>
+    <a href="#products" class="btn-pink text-2xl md:text-3xl px-20 py-7 rounded-full font-bold shadow-2xl inline-block">
+      Shop Collection
+    </a>
+  </section>
+
+  <!-- Products -->
+  <section id="products" class="max-w-7xl mx-auto px-6 py-20">
+    <h2 class="lux text-6xl md:text-7xl text-center text-pink-600 mb-20">Best Sellers</h2>
+    
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8 lg:gap-12">
+
+      <!-- Sab mein same image: 1.jpg -->
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Pearl Luxe Claw" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Pearl Luxe Claw</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹899</p>
+          <button onclick="addToCart(1,'Pearl Luxe Claw',899)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Rose Gold Clip Set" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Rose Gold Clip Set</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹649</p>
+          <button onclick="addToCart(2,'Rose Gold Clip Set',649)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Silk Scrunchie Pack" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Silk Scrunchie Pack</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹499</p>
+          <button onclick="addToCart(3,'Silk Scrunchie Pack',499)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Crystal Bow" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Crystal Bow</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹799</p>
+          <button onclick="addToCart(4,'Crystal Bow',799)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Gold Hair Pin Set" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Gold Hair Pin Set</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹699</p>
+          <button onclick="addToCart(5,'Gold Hair Pin Set',699)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Velvet Headband" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Velvet Headband</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹899</p>
+          <button onclick="addToCart(6,'Velvet Headband',899)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Minimal Claw" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Minimal Claw</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹599</p>
+          <button onclick="addToCart(7,'Minimal Claw',599)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="glass rounded-3xl overflow-hidden shadow-2xl card">
+        <img src="assets/images/products/1.jpg" alt="Floral Tiara" class="w-full h-80 object-cover">
+        <div class="p-6 text-center">
+          <h3 class="text-xl font-semibold text-pink-800">Floral Tiara</h3>
+          <p class="text-3xl font-bold text-pink-600 my-4">₹1,199</p>
+          <button onclick="addToCart(8,'Floral Tiara',1199)" class="w-full btn-pink py-4 rounded-full font-bold">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-pink-700 text-white py-16 mt-24">
+    <div class="max-w-6xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold lux mb-4">HairChic</h2>
+      <p class="text-pink-200 text-lg">Your Hair, Our Love</p>
+      <p class="mt-8 text-pink-100">© 2025 HairChic • Made with love in India</p>
+    </div>
+  </footer>
+
+  <script>
+  // ==================== CART SYSTEM (Safe & Persistent) ====================
+  let cart = []; // Cart items array
+
+  // Load cart from localStorage when page opens
+  function loadCart() {
+    const saved = localStorage.getItem('hairchic_cart');
+    cart = saved ? JSON.parse(saved) : [];
+    updateCartCount(); // Update badge number
+  }
+
+  // Save cart to localStorage
+  function saveCart() {
+    localStorage.setItem('hairchic_cart', JSON.stringify(cart));
+  }
+
+  // Update cart badge (top right)
+  function updateCartCount() {
+    const total = cart.reduce((sum, item) => sum + item.qty, 0);
+    const badge = document.getElementById('cart-count');
+    if (badge) badge.textContent = total || '0';
+  }
+
+  // Add item to cart
+  function addToCart(id, name, price) {
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.qty += 1; // Increase quantity
+    } else {
+      cart.push({ id, name, price, qty: 1 }); // New item
+    }
+    saveCart();
+    updateCartCount();
+
+    // Button feedback
+    const btn = event.target;
+    const original = btn.innerHTML;
+    btn.innerHTML = "Added!";
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.innerHTML = original;
+      btn.disabled = false;
+    }, 1000);
+  }
+
+  // ==================== LOGIN STATUS CHECK ====================
+  function checkLoginStatus() {
+    if (localStorage.getItem('hairchic_logged') === 'true') {
+      document.getElementById('login-btn')?.classList.add('hidden');
+      document.getElementById('account-btn')?.classList.remove('hidden');
+    }
+  }
+
+  // If user came back from OTP page with success
+  const urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get('login') === 'success') {
+    localStorage.setItem('hairchic_logged', 'true');
+    checkLoginStatus();
+    history.replaceState(null, null, window.location.pathname); // Clean URL
+  }
+
+  // Run on page load
+  loadCart();
+  checkLoginStatus();
+</script>
+</body>
+</html>
